@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beyond-the-map"
+version = "0.1.0"
+description = "Autonomous indoor navigation via real-time occupancy mapping, A* replanning, DWA local control, and closed-loop recovery."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Bokka Aseen"}
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[project.scripts]
+beyond-the-map = "beyond_the_map.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"
